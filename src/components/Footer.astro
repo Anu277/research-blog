@@ -1,0 +1,26 @@
+---
+import { SITE } from '../lib/posts';
+---
+<footer class="mt-24 border-t border-border">
+  <div class="wrap grid gap-10 py-12 md:grid-cols-[1.4fr_1fr]">
+    <div>
+      <p class="font-serif text-xl font-semibold">Research Notes<span class="text-accent">.</span></p>
+      <p class="mt-3 max-w-md text-sm leading-relaxed text-text-muted">
+        Independent experiments on pi, chaos and the Mandelbrot set by {SITE.author}. Drafts, dead ends included. Nothing here is peer reviewed yet.
+      </p>
+    </div>
+    <nav aria-label="Footer" class="grid grid-cols-2 gap-x-8 gap-y-2 text-sm">
+      <a class="text-text-secondary hover:text-text-primary" href="/stories/">Stories</a>
+      <a class="text-text-secondary hover:text-text-primary" href="/articles/">Articles</a>
+      <a class="text-text-secondary hover:text-text-primary" href="/papers/">Papers</a>
+      <a class="text-text-secondary hover:text-text-primary" href="/tags/">Topics</a>
+      <a class="text-text-secondary hover:text-text-primary" href="/about/">About</a>
+      <a class="text-text-secondary hover:text-text-primary" href="/rss.xml">RSS feed</a>
+      <a class="text-text-secondary hover:text-accent" href="https://anurawg.in">anurawg.in ↗</a>
+    </nav>
+  </div>
+  <div class="wrap flex flex-col gap-2 border-t border-border py-6 text-xs text-text-muted sm:flex-row sm:justify-between sm:gap-8">
+    <p>&copy; 2026 {SITE.author}</p>
+    <p class="max-w-2xl sm:text-right">Written with AI assistance (Claude, by Anthropic) for code, computation and drafting. The ideas, decisions and final checks are mine. No tracking, no cookies.</p>
+  </div>
+</footer>

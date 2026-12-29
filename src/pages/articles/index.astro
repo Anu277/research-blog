@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getPosts } from '../../lib/posts';
+const posts = (await getPosts()).filter((p) => p.data.kind === 'article').sort((a, b) => (a.data.seriesOrder ?? 99) - (b.data.seriesOrder ?? 99));
+---
+<Base title="Articles" description="Short, focused reads. Each one covers one experiment or one idea, in the order of the journey.">
+  <PageHead eyebrow={`${posts.length} ${posts.length === 1 ? 'article' : 'articles'}`} title="Articles" intro="Short, focused reads from The pi project, a series in 9 parts. Each part covers one step of the journey, from the first Mandelbrot picture to the law of chaos. Read them in order, or jump in anywhere." />
+  <section class="wrap">
+    {posts.map((p) => <PostRow post={p} />)}
+  </section>
+</Base>

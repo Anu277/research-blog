@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import PostRow from '../components/PostRow.astro';
+import { getPosts, postUrl, formatDate, readingTime, coverStyle, tagSlug, SITE } from '../lib/posts';
+const posts = await getPosts();
+const featured = posts.find((p) => p.data.featured) ?? posts.find((p) => p.data.kind === 'story');
+const series = posts.filter((p) => p.data.series).sort((a, b) => (a.data.seriesOrder ?? 0) - (b.data.seriesOrder ?? 0));
+const latest = posts.filter((p) => p !== featured).slice(0, 5);
+const papers = posts.filter((p) => p.data.kind === 'paper');
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const seriesName = series[0]?.data.series;
+---
+<Base>
+  <section class="wrap pt-10 md:pt-14">
+    <p class="max-w-2xl text-[15px] leading-relaxed text-text-secondary">
+      Notes by <span class="text-text-primary">{SITE.author}</span> on pi, chaos and the Mandelbrot set. I set out to find a pattern in the digits of pi. I didn't find one, but I found exact rules for how pi hides inside chaos. Here is how, with the dead ends.
+    </p>
+  </section>
+
+  <section class="wrap mt-8 grid gap-10 border-t border-border pt-10 lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-14">
+    {featured && (
+      <a href={postUrl(featured)} class="group block">
+        <div class={`media ${coverStyle(featured.data.cover)}`} style="aspect-ratio: 16 / 9">
+          <img src={featured.data.cover} alt={featured.data.coverAlt} decoding="async" fetchpriority="high" />
+        </div>
+        <p class="eyebrow mt-6">Featured story · {readingTime(featured.body)}</p>
+        <h1 class="mt-3 font-serif text-[2.1rem] leading-[1.1] font-semibold tracking-tight text-balance transition-colors group-hover:text-accent sm:text-5xl">{featured.data.title}</h1>
+        <p class="mt-4 max-w-[60ch] font-serif text-lg leading-relaxed text-text-secondary sm:text-xl">{featured.data.description}</p>
+        <p class="meta mt-5">{SITE.author} · {formatDate(featured.data.date)}</p>
+      </a>
+    )}
+
+    <aside aria-labelledby="latest-h">
+      <h2 id="latest-h" class="eyebrow border-b border-border pb-3">Latest</h2>
+      <ol>
+        {latest.map((p, i) => (
+          <li class="group relative flex gap-4 border-b border-border py-4">
+            <span class="font-serif text-2xl leading-none text-accent" aria-hidden="true">{i + 1}</span>
+            <div class="min-w-0">
+              <a href={postUrl(p)} class="font-serif text-lg leading-snug font-semibold text-text-primary transition-colors after:absolute after:inset-0 group-hover:text-accent">{p.data.title}</a>
+              <p class="meta mt-1.5">{formatDate(p.data.date)} · {readingTime(p.body)}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <a href="/articles/" class="mt-4 inline-block text-sm text-text-secondary hover:text-accent">All articles →</a>
+    </aside>
+  </section>
+
+  {series.length > 0 && (
+    <section class="wrap mt-20">
+      <div class="flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
+        <div>
+          <p class="eyebrow">A series in {series.length} parts</p>
+          <h2 class="section-title mt-1">{seriesName}</h2>
+        </div>
+        <p class="max-w-md text-sm text-text-muted">Each part goes deeper into one step of the story. Read them in order, or jump in anywhere.</p>
+      </div>
+      <div>
+        {series.map((p) => <PostRow post={p} n={p.data.seriesOrder} />)}
+      </div>
+    </section>
+  )}
+
+  {papers.length > 0 && (
+    <section class="wrap mt-20">
+      <h2 class="section-title border-b border-border pb-4">Papers</h2>
+      {papers.map((p) => (
+        <a href={postUrl(p)} class="group mt-6 grid gap-6 rounded-2xl bg-surface p-5 transition-colors hover:bg-surface-elevated sm:p-7 md:grid-cols-[minmax(0,1fr)_16rem] md:items-center">
+          <div>
+            <p class="eyebrow">Research paper · draft</p>
+            <h3 class="mt-2 font-serif text-2xl leading-snug font-semibold tracking-tight transition-colors group-hover:text-accent sm:text-3xl">{p.data.title}</h3>
+            <p class="mt-3 max-w-[62ch] text-[15px] leading-relaxed text-text-secondary">{p.data.description}</p>
+            <p class="meta mt-4">{SITE.author} · {formatDate(p.data.date)} · PDF and web version</p>
+          </div>
+          <div class={`media ${coverStyle(p.data.cover)}`} style="aspect-ratio: 4 / 3"><img src={p.data.cover} alt="" loading="lazy" decoding="async" /></div>
+        </a>
+      ))}
+    </section>
+  )}
+
+  <section class="wrap mt-20">
+    <h2 class="section-title border-b border-border pb-4">Topics</h2>
+    <ul class="mt-5 flex flex-wrap gap-2">
+      {tags.map((t) => <li><a class="pill px-3.5 py-1 text-sm" href={`/tags/${tagSlug(t)}/`}>{t}</a></li>)}
+    </ul>
+  </section>
+</Base>

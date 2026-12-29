@@ -1,0 +1,23 @@
+---
+import { getPosts, type Post, postUrl, formatDate, readingTime, coverStyle, KIND_LABEL } from '../lib/posts';
+interface Props { post: Post; n?: number; }
+const { post, n } = Astro.props;
+const d = post.data;
+const total = d.series ? (await getPosts()).filter((p) => p.data.series === d.series).length : 0;
+---
+<article class="group relative grid grid-cols-[minmax(0,1fr)_6.5rem] items-start gap-5 border-b border-border py-6 sm:grid-cols-[auto_minmax(0,1fr)_11rem] sm:gap-7">
+  {n !== undefined && (
+    <span class="hidden w-8 pt-1 font-serif text-3xl leading-none text-text-muted transition-colors group-hover:text-accent sm:block" aria-hidden="true">{String(n).padStart(2, '0')}</span>
+  )}
+  <div class:list={['min-w-0', n === undefined && 'sm:col-span-2']}>
+    <p class="eyebrow mb-2">{n !== undefined ? d.tags.slice(0, 2).join(' · ') : d.series ? `${d.series} · Part ${d.seriesOrder} of ${total}` : KIND_LABEL[d.kind]}</p>
+    <h3 class="font-serif text-xl leading-snug font-semibold tracking-tight text-text-primary transition-colors group-hover:text-accent sm:text-2xl">
+      <a href={postUrl(post)} class="after:absolute after:inset-0">{d.title}</a>
+    </h3>
+    <p class="mt-2 line-clamp-2 text-[15px] leading-relaxed text-text-secondary sm:line-clamp-3">{d.description}</p>
+    <p class="meta mt-3">{formatDate(d.date)} · {readingTime(post.body)}</p>
+  </div>
+  <div class={`media ${coverStyle(d.cover)}`} style="aspect-ratio: 4 / 3" aria-hidden="true">
+    <img src={d.cover} alt="" loading="lazy" decoding="async" />
+  </div>
+</article>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { getPosts, postUrl } from '../lib/posts';
+const story = (await getPosts()).find((p) => p.data.kind === 'story');
+---
+<Base title="About" description="About Anurag Bheemani and this research blog.">
+  <PageHead eyebrow="About" title="Anurag Bheemani" intro="Independent researcher. Learning mathematics by experiment." />
+  <section class="wrap pt-10">
+    <div class="prose">
+      <p>This blog is where I write up my experiments with pi, chaos and the Mandelbrot set. I'm not a professional mathematician. I learn by trying things on my own laptop, checking them hard, and writing down what happened, including the parts that went wrong.</p>
+      <h2 id="how">How I work</h2>
+      <ul>
+        <li>I search what is already known before I start.</li>
+        <li>I write the plan and the pass mark down <em>before</em> I look at results.</li>
+        <li>Every test gets a control: random data, and a fake pattern planted on purpose.</li>
+        <li>Anything interesting has to survive on fresh data it has never seen.</li>
+        <li>Every claim gets a label: <span class="lbl lbl-pub">published</span> (in a journal or book), <span class="lbl lbl-pre">preprint</span> (online, not peer reviewed) or <span class="lbl lbl-own">ours</span> (my own unchecked work).</li>
+      </ul>
+      <h2 id="ai">Working with AI</h2>
+      <p>The code, the computations and much of the drafting were done with Claude, an AI system made by Anthropic, under my direction. I chose the questions and the ideas, set the rules, read the results, and decided what to keep and what to say. I say this openly on every page because it matters for how you should read the work: it is fast, it is checked, but it is not yet reviewed by an outside expert.</p>
+      <h2 id="elsewhere">Elsewhere</h2>
+      <p>My main site is <a href="https://anurawg.in">anurawg.in</a>. If you want one place to start here, read <a href={story ? postUrl(story) : '/'}>the whole story</a>.</p>
+    </div>
+  </section>
+</Base>

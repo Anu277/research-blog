@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PostRow from '../../components/PostRow.astro';
+import { getPosts } from '../../lib/posts';
+const posts = (await getPosts()).filter((p) => p.data.kind === 'paper');
+---
+<Base title="Papers" description="Research write-ups with the full method, evidence and limits.">
+  <PageHead eyebrow={`${posts.length} ${posts.length === 1 ? 'paper' : 'papers'}`} title="Papers" intro="Research write-ups with the full method, evidence and limits." />
+  <section class="wrap">
+    {posts.map((p) => <PostRow post={p} />)}
+  </section>
+</Base>
