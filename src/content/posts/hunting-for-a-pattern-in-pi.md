@@ -2,6 +2,7 @@
 title: "Hunting for a pattern in pi's digits"
 description: "Classic tests, my own digit rule, colour grids, far-apart positions, professional test suites, a chaos door and a brand-new test of my own. Every test had controls and planted patterns. Pi always looked random."
 date: 2026-12-27T16:00:00Z
+project: pi-chaos
 kind: article
 tags: [pi, statistics, method]
 cover: /images/pi_fractal.png

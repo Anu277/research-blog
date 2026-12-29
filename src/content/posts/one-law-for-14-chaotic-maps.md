@@ -2,6 +2,7 @@
 title: "One law for 14 chaotic maps"
 description: "The pi pattern from the Mandelbrot set is not special to z² + c. One formula with no free numbers predicts the step counts of 14 different chaotic maps to 109–150 digits. Then we tried hard to break it, and one prediction failed."
 date: 2026-12-29T09:00:00Z
+project: pi-chaos
 kind: article
 tags: [chaos, pi, mandelbrot, method]
 cover: /images/collapse.png

@@ -2,6 +2,7 @@
 title: "Feigenbaum, Veritasium and three new numbers"
 description: "The logistic map's chaos is full of windows, and the windows come in smaller and smaller copies. We predicted how the bottleneck numbers change from copy to copy, and found Feigenbaum's 4.669 to 16 digits, plus three limits that look new."
 date: 2026-12-29T12:00:00Z
+project: pi-chaos
 kind: article
 tags: [feigenbaum, chaos, pi]
 cover: /images/bifurcation_windows.png

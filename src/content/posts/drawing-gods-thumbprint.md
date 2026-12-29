@@ -2,6 +2,7 @@
 title: "Drawing God's thumbprint"
 description: "How the project began: one line of maths, z → z² + c, a first picture of the Mandelbrot set, a 1,000x zoom, and a browser explorer that stays sharp to a trillion times zoom."
 date: 2026-12-27T09:00:00Z
+project: pi-chaos
 kind: article
 tags: [mandelbrot, fractals]
 cover: /images/mandelbrot.jpg

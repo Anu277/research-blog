@@ -2,6 +2,7 @@
 title: "200 million digits of pi on a laptop"
 description: "To hunt for patterns in pi, I needed a lot of pi. Here is how we computed 200 million digits in under four minutes, how we checked them, and the counting games we played with them."
 date: 2026-12-27T11:00:00Z
+project: pi-chaos
 kind: article
 tags: [pi, computing]
 cover: /images/pi_grid.png

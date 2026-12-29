@@ -2,6 +2,7 @@
 title: "My \"random forest\" idea was 600 years old"
 description: "I tried to combine formulas for pi the way a random forest combines guesses. Averaging failed. But fitting how one formula improves gained up to 35 digits. Then I learned that Madhava did something like it around 1400."
 date: 2026-12-28T13:00:00Z
+project: pi-chaos
 kind: article
 tags: [pi, method, history]
 cover: /images/random_forest.png

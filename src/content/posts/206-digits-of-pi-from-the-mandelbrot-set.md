@@ -2,6 +2,7 @@
 title: "206 digits of pi from the Mandelbrot set"
 description: "Counting escape steps near the Mandelbrot set's dent gives about 5 digits of pi. Using the exact edges of the steps and a curve fit gives 206. Along the way: a clean pattern of correction terms, and an equation for a mystery number that turned out to be Lavaurs' theorem."
 date: 2026-12-28T17:00:00Z
+project: pi-chaos
 kind: article
 tags: [pi, mandelbrot, chaos, method]
 cover: /images/cusp_digits.png

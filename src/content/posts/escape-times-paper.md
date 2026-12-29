@@ -2,6 +2,7 @@
 title: "Escape times near parabolic points: a universal asymptotic formula with π, verified to over 100 digits"
 description: "The research paper behind this blog. Draft version 2: the exact formula for how many steps an orbit needs to pass a bottleneck, checked to 52–150 digits on many maps, with known theorems, formal arguments and conjectures kept apart."
 date: 2026-12-29T18:00:00Z
+project: pi-chaos
 kind: paper
 tags: [paper, mandelbrot, chaos, pi, feigenbaum]
 cover: /images/collapse.png

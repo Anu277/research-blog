@@ -2,6 +2,7 @@
 title: "Checking published claims about pi"
 description: "A 2025 preprint says pi's digits are not random. A 2012 paper says it is 'extraordinarily unlikely' that pi is not normal. I checked both the same way: by giving the test data where the answer is already known. Our checks suggest both numbers say less than they seem."
 date: 2026-12-28T10:00:00Z
+project: pi-chaos
 kind: article
 tags: [pi, statistics, method]
 cover: /images/claims.png

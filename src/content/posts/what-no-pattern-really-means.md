@@ -2,6 +2,7 @@
 title: "What \"no pattern\" really means"
 description: "Every test said pi's digits look random. But a number can be proven random-looking and still be built from a simple rule. What my tests do and don't show, how I try not to fool myself, how I work with AI, and what comes next."
 date: 2026-12-29T15:00:00Z
+project: pi-chaos
 kind: article
 tags: [method, pi, statistics]
 cover: /images/tests_by_source.png

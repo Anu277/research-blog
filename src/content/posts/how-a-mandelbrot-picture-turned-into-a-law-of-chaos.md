@@ -2,6 +2,7 @@
 title: "How a Mandelbrot picture turned into a law of chaos"
 description: "I wanted to find a hidden pattern in the digits of pi. Every test said there was none. On the way, I found something else: exact rules for how pi hides inside chaos. This is the whole story, with the dead ends and the mistakes."
 date: 2026-12-29T20:00:00Z
+project: pi-chaos
 kind: story
 featured: true
 tags: [pi, mandelbrot, chaos, statistics, feigenbaum, method]
